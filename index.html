@@ -4,32 +4,164 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Krysta McAllister Games</title>
-<meta name="description" content="Cozy, sweet mobile games made with heart.">
+<meta name="description" content="Cozy, sweet mobile games made with heart. Free to play on Google Play.">
+<meta property="og:title" content="Krysta McAllister Games">
+<meta property="og:description" content="Cozy, sweet mobile games made with heart. Free to play on Google Play.">
+<meta property="og:image" content="https://krystamcallister.github.io/img/banner.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Rye&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
 <style>
-  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#fdf6ee;color:#3a2a33}
-  header{text-align:center;padding:48px 20px 24px}
-  h1{margin:0;font-size:2.2rem;color:#7a2e4f}
-  header p{margin:10px 0 0;font-size:1.1rem}
-  main{max-width:820px;margin:0 auto;padding:0 20px 40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:22px}
-  a.game{display:block;text-align:center;text-decoration:none;color:inherit;background:#fff;border-radius:22px;padding:20px 14px;box-shadow:0 4px 14px rgba(122,46,79,.12)}
-  a.game img{width:120px;height:120px;border-radius:26px}
-  a.game h2{font-size:1.05rem;margin:12px 0 6px}
-  a.game span{font-size:.9rem;color:#2c7a6b;font-weight:600}
-  footer{text-align:center;padding:20px;font-size:.9rem;color:#7a6470}
-  footer a{color:#7a2e4f}
+  :root{--ink:#1c1717;--red:#b8312f;--teal:#1f6f6a;--mustard:#d99a1e;--cream:#f7eedc;--plum:#1c1717;--plum2:#b8312f;--green:#1f6f6a}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Nunito,system-ui,sans-serif;background:var(--cream) radial-gradient(rgba(120,80,40,.07) 1px,transparent 1.5px) 0 0/14px 14px;color:var(--ink)}
+  a{color:inherit}
+
+  /* hero */
+  .hero{position:relative;width:100%;aspect-ratio:1672/941;max-height:80vh;max-width:1400px;margin:0 auto;overflow:hidden;border-radius:28px;border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink);width:calc(100% - 32px);
+        background:url(img/banner.jpg) center 70%/cover no-repeat}
+  .hero::after{content:"";position:absolute;inset:auto 0 0 0;height:18%;background:linear-gradient(transparent,var(--cream))}
+  .title{text-align:center;padding:26px 16px 18px}
+  .title h1{margin:0;line-height:1}
+  .title .name{display:block;font-family:"Kaushan Script",cursive;font-weight:400;font-size:clamp(2.6rem,7.5vw,6rem);
+           color:var(--ink);text-shadow:3px 3px 0 var(--red),6px 6px 0 rgba(28,23,23,.15)}
+  .title .ribbon{position:relative;display:inline-block;margin-top:.15em;font-family:Rye,serif;font-weight:400;
+           font-size:clamp(1.2rem,2.6vw,2rem);letter-spacing:.25em;color:var(--cream);background:var(--red);
+           padding:.25em 1.6em .3em 1.85em;border:3px solid var(--ink);box-shadow:0 4px 0 var(--ink)}
+  .title .ribbon::before,.title .ribbon::after{content:"";position:absolute;top:.35em;width:1.2em;height:100%;
+           background:#8e2321;border:3px solid var(--ink);z-index:-1}
+  .title .ribbon::before{left:-.9em;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,35% 50%)}
+  .title .ribbon::after{right:-.9em;clip-path:polygon(0 0,100% 0,65% 50%,100% 100%,0 100%)}
+  .title .stars{color:var(--mustard);font-size:clamp(1rem,2vw,1.5rem);letter-spacing:.6em;margin:.4em 0 0}
+  .title p.tag{margin:.7em auto 0;display:inline-block;font-weight:900;font-size:clamp(.95rem,1.8vw,1.3rem);
+          color:var(--cream);background:var(--ink);padding:.45em 1.3em;border-radius:999px}
+  .title p.tag .heart{color:#ff6b6b}
+
+  /* games */
+  h2.section{font-family:Rye,serif;font-weight:400;text-align:center;color:var(--red);letter-spacing:.04em;
+             font-size:clamp(1.8rem,4vw,2.8rem);margin:10px 0 6px}
+  .sub{text-align:center;margin:0 auto 28px;max-width:640px;font-size:1.1rem;padding:0 20px}
+  .games{max-width:1120px;margin:0 auto;padding:0 20px 30px;display:grid;
+         grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;max-width:940px}
+  @media(max-width:700px){.games{grid-template-columns:1fr}}
+  .card{background:#fff;border-radius:28px;overflow:hidden;
+        border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink);display:flex;flex-direction:column;transition:transform .2s}
+  .card:hover{transform:translateY(-4px)}
+  .art{position:relative;aspect-ratio:3/2;background-size:cover;background-position:center}
+  .art::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(0,0,0,0) 35%,rgba(0,0,0,.35))}
+  .art .logo{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:72%;max-height:70%;object-fit:contain;
+             filter:drop-shadow(0 6px 10px rgba(0,0,0,.45))}
+  .art .icon{position:absolute;left:18px;bottom:-34px;width:84px;height:84px;border-radius:22px;
+             border:4px solid #fff;box-shadow:0 6px 14px rgba(0,0,0,.25);background:#fff}
+  .body{padding:44px 22px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .body h3{margin:0;font-size:1.3rem;font-weight:900;color:var(--plum)}
+  .body p{margin:0;line-height:1.45;flex:1}
+  .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+  .btn{flex:1;min-width:130px;text-align:center;text-decoration:none;font-weight:900;padding:12px 14px;border-radius:999px}
+  .play{background:var(--teal);color:#fff;border:3px solid var(--ink);box-shadow:0 4px 0 var(--ink)}
+  .more{background:#fff;color:var(--red);border:3px solid var(--ink)}
+
+  /* about */
+  .about{max-width:760px;margin:20px auto 40px;padding:28px 30px;background:#fff;border-radius:28px;text-align:center;
+         border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink)}
+  .about p{font-size:1.12rem;line-height:1.6;margin:.4em 0}
+  .heart{color:var(--red)}
+
+  footer{text-align:center;padding:10px 20px 40px;color:#5a4a44}
+  footer .press{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;margin:8px 0 18px}
+  footer a{color:var(--plum2);font-weight:800}
 </style>
 </head>
 <body>
-<header>
-  <h1>Krysta McAllister Games</h1>
-  <p>Cozy, sweet games made with heart. Free to play on Google Play.</p>
-</header>
-<main>
-  <a class="game" href="hometown/"><img src="img/hometown.jpg" alt=""><h2>Hometown Makeover: Match 3</h2><span>See the game</span></a>
-  <a class="game" href="happytails/"><img src="img/happytails.jpg" alt=""><h2>Happy Tails Hotel: Pet Merge</h2><span>See the game</span></a>
-  <a class="game" href="glow/"><img src="img/glow.jpg" alt=""><h2>Glow Market: Cozy Merge</h2><span>See the game</span></a>
-  <a class="game" href="rob/"><img src="img/rob.jpg" alt=""><h2>Rob to the Rescue: Space Run</h2><span>See the game</span></a>
+
+<div class="title">
+  <h1><span class="name">Krysta McAllister</span><span class="ribbon">GAMES</span></h1>
+  <div class="stars">&#10022; &#9829; &#10022;</div>
+  <p class="tag">Cozy, sweet games made with heart <span class="heart">&#9829;</span></p>
+</div>
+<section class="hero" role="img" aria-label="Penny, Dr. Wren and Pickles, Kiko, Rob and Sprocket waving together"></section>
+
+<h2 class="section">Our Games</h2>
+<p class="sub">Free to play on Google Play. Every one works offline.</p>
+
+<main class="games">
+  <article class="card">
+    <div class="art" style="background-image:url(img/hometown-bg.jpg)">
+      <img class="logo" src="img/hometown-logo.png" alt="Hometown Makeover">
+      <img class="icon" src="img/hometown.jpg" alt="">
+    </div>
+    <div class="body">
+      <h3>Hometown Makeover: Match 3</h3>
+      <p>Cozy match-3 where you fix up a small town and help your neighbors, across 4 themed worlds.</p>
+      <div class="btns">
+        <a class="btn play" href="https://play.google.com/store/apps/details?id=com.krysta.hometownmakeover">Get it on Google Play</a>
+        <a class="btn more" href="hometown/">See the game</a>
+      </div>
+    </div>
+  </article>
+
+  <article class="card">
+    <div class="art" style="background-image:url(img/happytails-bg.jpg)">
+      <img class="logo" src="img/happytails-logo.png" alt="Happy Tails Hotel">
+      <img class="icon" src="img/happytails.jpg" alt="">
+    </div>
+    <div class="body">
+      <h3>Happy Tails Hotel: Pet Merge</h3>
+      <p>Merge puzzles meet a juicy soap opera: turn a rundown seaside hotel into a pet hotel.</p>
+      <div class="btns">
+        <a class="btn play" href="https://play.google.com/store/apps/details?id=com.krysta.happytails">Get it on Google Play</a>
+        <a class="btn more" href="happytails/">See the game</a>
+      </div>
+    </div>
+  </article>
+
+  <article class="card">
+    <div class="art" style="background-image:url(img/glow-bg.jpg)">
+      <img class="logo" src="img/glow-logo.png" alt="Glow Market">
+      <img class="icon" src="img/glow.jpg" alt="">
+    </div>
+    <div class="body">
+      <h3>Glow Market: Cozy Merge</h3>
+      <p>Merge to light up a dark night market with Kiko, a brave little red panda.</p>
+      <div class="btns">
+        <a class="btn play" href="https://play.google.com/store/apps/details?id=com.krysta.glowmarket">Get it on Google Play</a>
+        <a class="btn more" href="glow/">See the game</a>
+      </div>
+    </div>
+  </article>
+
+  <article class="card">
+    <div class="art" style="background-image:url(img/rob-bg.jpg)">
+      <img class="logo" src="img/rob-logo.png" alt="Rob to the Rescue">
+      <img class="icon" src="img/rob.jpg" alt="">
+    </div>
+    <div class="body">
+      <h3>Rob to the Rescue: Space Run</h3>
+      <p>Fly a kind little robot and his robot puppy on space rescue missions.</p>
+      <div class="btns">
+        <a class="btn play" href="https://play.google.com/store/apps/details?id=com.krysta.robtotherescue">Get it on Google Play</a>
+        <a class="btn more" href="rob/">See the game</a>
+      </div>
+    </div>
+  </article>
 </main>
-<footer>Press: <a href="press/hometown-makeover.html">Hometown Makeover</a> · <a href="press/happy-tails-hotel.html">Happy Tails Hotel</a> · <a href="press/glow-market.html">Glow Market</a> · <a href="press/rob-to-the-rescue.html">Rob to the Rescue</a><br><br>Questions? <a href="mailto:monkey.stapled.to.the.parrot@gmail.com">Email us</a></footer>
+
+<section class="about">
+  <h2 class="section" style="margin-top:0">Made with Heart</h2>
+  <p>Every one of my games comes back to the same thing: being loved and accepted.</p>
+  <p>I'm a solo developer making cozy, kind games with warm stories, sweet characters and no pressure. More are on the way!</p>
+</section>
+
+<footer>
+  <strong>Press releases</strong>
+  <div class="press">
+    <a href="press/hometown-makeover.html">Hometown Makeover</a>
+    <a href="press/happy-tails-hotel.html">Happy Tails Hotel</a>
+    <a href="press/glow-market.html">Glow Market</a>
+    <a href="press/rob-to-the-rescue.html">Rob to the Rescue</a>
+  </div>
+  Questions? <a href="mailto:monkey.stapled.to.the.parrot@gmail.com">Email us</a>
+</footer>
+
 </body>
 </html>
