@@ -1,0 +1,64 @@
+/* Krysta McAllister Games - shared tattoo-flash brand (cream paper, black ink, tattoo red, teal, mustard) */
+:root{--ink:#1c1717;--red:#b8312f;--red2:#8e2321;--teal:#1f6f6a;--mustard:#d99a1e;--cream:#f7eedc;--paper:#fffaf1}
+*{box-sizing:border-box}
+body{margin:0;font-family:Nunito,system-ui,sans-serif;font-weight:600;line-height:1.6;color:var(--ink);
+  background:var(--cream) radial-gradient(rgba(120,80,40,.07) 1px,transparent 1.5px) 0 0/14px 14px}
+a{color:var(--red);font-weight:800}
+
+/* brand bar (every sub page) */
+.brandbar{text-align:center;padding:22px 16px 6px}
+.brandbar a{text-decoration:none;color:var(--ink);display:inline-block}
+.brandbar .name{display:block;font-family:"Kaushan Script",cursive;font-weight:400;font-size:clamp(1.8rem,4.6vw,2.8rem);line-height:1;
+  text-shadow:2px 2px 0 var(--red)}
+.ribbon{position:relative;z-index:0;display:inline-block;font-family:Rye,serif;font-weight:400;letter-spacing:.25em;color:var(--cream);
+  background:var(--red);border:3px solid var(--ink);box-shadow:0 3px 0 var(--ink);padding:.15em 1.3em .2em 1.55em;font-size:clamp(.8rem,1.6vw,1rem);margin-top:.25em}
+.ribbon::before,.ribbon::after{content:"";position:absolute;top:.3em;width:1.1em;height:100%;background:var(--red2);border:3px solid var(--ink);z-index:-1}
+.ribbon::before{left:-.85em;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,35% 50%)}
+.ribbon::after{right:-.85em;clip-path:polygon(0 0,100% 0,65% 50%,100% 100%,0 100%)}
+.stars{color:var(--mustard);letter-spacing:.6em;margin:.35em 0 0;font-size:1rem}
+
+.wrap{max-width:920px;margin:0 auto;padding:0 18px 20px}
+.card{background:var(--paper);border:3px solid var(--ink);border-radius:26px;box-shadow:6px 6px 0 var(--ink)}
+
+/* game page hero */
+.hero{margin:18px auto 0;overflow:hidden}
+.hero .art{position:relative;aspect-ratio:16/7;background-size:cover;background-position:center;border-bottom:3px solid var(--ink)}
+.hero .art::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(0,0,0,0) 35%,rgba(0,0,0,.35))}
+.hero .logo{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);max-width:62%;max-height:82%;filter:drop-shadow(0 6px 10px rgba(0,0,0,.45))}
+.hero .icon{position:absolute;left:24px;bottom:-46px;width:110px;height:110px;border-radius:26px;border:4px solid var(--ink);background:#fff;box-shadow:4px 4px 0 var(--ink)}
+.hero .body{padding:58px 26px 26px;text-align:center}
+.hero h1{margin:0 0 6px;font-weight:900;font-size:clamp(1.5rem,3.4vw,2.2rem);line-height:1.2}
+.hero .tag{margin:0 auto 16px;max-width:620px;font-size:1.12rem}
+.btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.btn{display:inline-block;text-decoration:none;font-weight:900;padding:12px 24px;border-radius:999px;border:3px solid var(--ink);box-shadow:0 4px 0 var(--ink)}
+.btn.play{background:var(--teal);color:#fff}
+.btn.alt{background:#fff;color:var(--red)}
+.btn:hover{transform:translateY(-1px)}
+
+h2{font-family:Rye,serif;font-weight:400;color:var(--red);font-size:1.6rem;margin:40px 0 12px;letter-spacing:.03em}
+h2::before{content:"\2726  ";color:var(--mustard);font-size:.8em}
+.text{padding:22px 26px}
+.text ul{padding-left:22px;margin:.6em 0 0}
+.text li{margin:.35em 0}
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px}
+.shots a img{width:100%;display:block;border-radius:16px;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);transition:transform .15s}
+.shots a:hover img{transform:translateY(-3px) rotate(-1deg)}
+.facts{padding:20px 26px}
+.facts dl{margin:0;display:grid;grid-template-columns:max-content 1fr;gap:6px 18px}
+.facts dt{font-weight:900;color:var(--red)}
+.facts dd{margin:0;overflow-wrap:anywhere}
+.facts p{margin:14px 0 0;font-size:.95rem}
+
+/* press release */
+.press{max-width:780px;margin:18px auto 0;padding:34px 34px 26px}
+.kicker{display:inline-block;font-family:Rye,serif;letter-spacing:.12em;font-size:.85rem;color:var(--cream);background:var(--ink);padding:.3em .9em;border-radius:999px}
+.press h1{font-weight:900;font-size:clamp(1.5rem,3.2vw,2.1rem);line-height:1.25;margin:14px 0 8px}
+.press .sub{font-size:1.15rem;font-style:italic;margin:0 0 22px;color:#4a3b36}
+.press img.hero{width:100%;max-width:340px;display:block;margin:10px auto 24px;border-radius:18px;border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink)}
+.press h2{font-size:1.25rem;margin:30px 0 8px}
+.press .end{text-align:center;letter-spacing:.4em;margin:30px 0 0;color:var(--red);font-family:Rye,serif}
+
+footer{text-align:center;padding:34px 20px 44px;color:#5a4a44}
+footer .home{display:inline-block;text-decoration:none;font-weight:900;color:var(--ink);background:var(--paper);border:3px solid var(--ink);
+  box-shadow:0 4px 0 var(--ink);border-radius:999px;padding:10px 22px;margin-bottom:12px}
+@media(max-width:560px){.hero .art{aspect-ratio:4/3}.hero .logo{max-width:82%;top:44%}.hero .icon{width:84px;height:84px;bottom:-36px;left:16px}.press{padding:24px 18px}.facts dl{grid-template-columns:1fr}.facts dt{margin-top:6px}}
