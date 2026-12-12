@@ -43,7 +43,8 @@
   .sub{text-align:center;margin:0 auto 28px;max-width:640px;font-size:1.1rem;padding:0 20px}
   .games{max-width:1120px;margin:0 auto;padding:0 20px 30px;display:grid;
          grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;max-width:940px}
-  @media(max-width:700px){.games{grid-template-columns:1fr}}
+  .games .card:last-child:nth-child(odd){grid-column:1/-1;width:calc(50% - 14px);justify-self:center}
+  @media(max-width:700px){.games{grid-template-columns:1fr}.games .card:last-child:nth-child(odd){width:auto}}
   .card{background:#fff;border-radius:28px;overflow:hidden;
         border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink);display:flex;flex-direction:column;transition:transform .2s}
   .card:hover{transform:translateY(-4px)}
@@ -144,6 +145,19 @@
         <a class="btn play" href="https://play.google.com/store/apps/details?id=com.krysta.robtotherescue">Get it on Google Play</a>
         <a class="btn apple" href="https://apps.apple.com/app/id6824075562">Download on the App Store</a>
         <a class="btn more" href="rob/">See the game</a>
+      </div>
+    </div>
+  </article>
+  <article class="card">
+    <div class="art" style="background-image:url(img/sweetly-bg.jpg)">
+      <img class="logo" src="img/sweetly-logo.png" alt="Sweetly Ever After">
+      <img class="icon" src="img/sweetly.jpg" alt="">
+    </div>
+    <div class="body">
+      <h3>Sweetly Ever After: Solitaire</h3>
+      <p>Relaxing TriPeaks solitaire where every fairy tale gets an extra-sweet ending, read aloud by Quill the hedgehog.</p>
+      <div class="btns">
+        <a class="btn play" href="https://play.google.com/store/apps/details?id=com.krysta.sweetlyeverafter">Get it on Google Play</a>
       </div>
     </div>
   </article>
