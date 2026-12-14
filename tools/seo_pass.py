@@ -25,6 +25,7 @@ ORG = {
         "https://www.instagram.com/krystamcallistergames/",
         "https://www.tiktok.com/@krysta.mcallister",
         "https://www.pinterest.com/krystamcallister/",
+        "https://x.com/krystamgames",
         "https://play.google.com/store/apps/developer?id=Krysta+McAllister+Games",
         "https://github.com/krystamcallister",
     ],
@@ -157,6 +158,8 @@ def fix_head(path, s):
                 f'<meta property="og:description" content="{e(desc)}">\n<meta property="og:image" content="{ogimg}">\n')
     if 'name="twitter:card"' not in s:
         add += '<meta name="twitter:card" content="summary_large_image">\n'
+    if 'name="twitter:site"' not in s:
+        add += '<meta name="twitter:site" content="@krystamgames">\n'
     if '"@type": "Organization"' not in s and '"@id": "' + SITE + '/#org"' not in s:
         add += '<script type="application/ld+json">' + json.dumps(ORG, ensure_ascii=False).replace("<", "\\u003c") + "</script>\n"
     return head_insert(s, add) if add else s

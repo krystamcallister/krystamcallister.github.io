@@ -226,6 +226,7 @@ def shell(title, desc, canonical, body, head_extra="", og_type="website", blog_o
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:image" content="{SITE}/img/banner.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@krystamgames">
 {FONTS}
 {head_extra}</head>
 <body>
