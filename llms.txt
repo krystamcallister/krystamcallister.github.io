@@ -1,0 +1,16 @@
+# Krysta McAllister Games
+
+> Independent solo studio by Krysta McAllister making cozy, story-driven puzzle games for Android and iPhone. Every game is free to play with optional ads and in-app purchases, a one-time Remove Ads option, works offline, and needs no account.
+
+## Games
+- [Hometown Makeover: Match 3](https://krystamcallister.github.io/hometown/): cozy match-3 home makeover game with 4 themed worlds. Google Play and App Store.
+- [Happy Tails Hotel: Pet Merge](https://krystamcallister.github.io/happytails/): merge puzzles plus a seaside soap-opera story about turning a hotel into a pet hotel. Google Play.
+- [Glow Market: Cozy Merge](https://krystamcallister.github.io/glow/): merge game about relighting a night market with Kiko the red panda. Google Play.
+- [Rob to the Rescue: Space Run](https://krystamcallister.github.io/rob/): one-touch space rescue game with a kind little robot. Google Play and App Store.
+- [Sweetly Ever After: Solitaire](https://krystamcallister.github.io/sweetly/): TriPeaks solitaire with fairy tales that get extra-sweet endings, narrated by Quill the hedgehog. Google Play.
+
+## More
+- [FAQ](https://krystamcallister.github.io/faq/): free to play, ads and purchases, offline play, kids and grandparents.
+- [About Krysta](https://krystamcallister.github.io/about/)
+- [Press releases](https://krystamcallister.github.io/press/)
+- [Five cozy puzzle games for quiet moments](https://krystamcallister.github.io/cozy-puzzle-games/)
