@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Rye&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/site.css">
 <link rel="canonical" href="https://krystamcallister.github.io/press/glow-market.html">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; connect-src 'self' https://api.heycatch.ai; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://esm.sh; connect-src 'self' https://api.heycatch.ai https://in.heycatch.ai; base-uri 'self'; form-action 'self'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://krystamcallister.github.io/press/glow-market.html">
@@ -46,6 +46,14 @@
   }
  ]
 }
+</script>
+<script type="module">
+import { analytics } from 'https://esm.sh/@heycatch/sdk@0.8.6';
+analytics.init({
+  projectKey: 'hck_pk_EhAzAMAYnQWn9miXLooZoYALKPhlRLCh',
+  requestBatching: false,
+  install: { framework: 'web', agent: 'claude-code' },
+});
 </script>
 </head>
 <body>

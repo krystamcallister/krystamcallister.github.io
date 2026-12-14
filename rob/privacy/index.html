@@ -25,7 +25,15 @@ h3{font-weight:700;font-size:19px;margin:20px 0 2px;color:var(--cyan)}
 p,li{margin:0 0 12px} ul{padding-left:22px;margin:0 0 12px} a{color:var(--cyan)}
 .small{color:var(--muted);font-size:14px}
 .contact{font-weight:700;font-size:18px;background:rgba(0,0,0,.25);border:1px solid rgba(79,216,255,.4);border-radius:12px;padding:8px 12px;user-select:all;word-break:break-all}
-</style></head><body>
+</style><script type="module">
+import { analytics } from 'https://esm.sh/@heycatch/sdk@0.8.6';
+analytics.init({
+  projectKey: 'hck_pk_EhAzAMAYnQWn9miXLooZoYALKPhlRLCh',
+  requestBatching: false,
+  install: { framework: 'web', agent: 'claude-code' },
+});
+</script>
+</head><body>
 <main>
 <header><h1>Rob to the Rescue</h1>
 <p>Help, support, privacy and terms for the space-rescue game where little robot Rob flies through Moonmallow to rescue friends and collect junk for Ziggy's Pawn Shop. For iPhone and Android.</p></header>

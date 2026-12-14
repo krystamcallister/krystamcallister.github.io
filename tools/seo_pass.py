@@ -32,14 +32,26 @@ ORG = {
     ],
 }
 CSP = ("default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
-       "font-src https://fonts.gstatic.com; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; "
-       "connect-src 'self' https://api.heycatch.ai; base-uri 'self'; form-action 'self'; object-src 'none'")
+       "font-src https://fonts.gstatic.com; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://esm.sh; "
+       "connect-src 'self' https://api.heycatch.ai https://in.heycatch.ai; base-uri 'self'; form-action 'self'; object-src 'none'")
+# HeyCatch analytics (https://heycatch.ai/agents.md, no-build install). Version pinned to the npm `latest`
+# dist-tag (registry.npmjs.org/@heycatch/sdk/latest); never a prerelease. Key is publishable.
+HEYCATCH_VERSION = "0.8.6"
+HEYCATCH = ('<script type="module">\n'
+            f"import {{ analytics }} from 'https://esm.sh/@heycatch/sdk@{HEYCATCH_VERSION}';\n"
+            "analytics.init({\n"
+            "  projectKey: 'hck_pk_EhAzAMAYnQWn9miXLooZoYALKPhlRLCh',\n"
+            "  requestBatching: false,\n"
+            "  install: { framework: 'web', agent: 'claude-code' },\n"
+            "});\n"
+            "</script>\n")
 
 
 def pages():
     for dp, dns, fns in os.walk(ROOT):
         rel = os.path.relpath(dp, ROOT)
-        dns[:] = [d for d in dns if os.path.join(rel, d).lstrip("./") not in SKIP_DIRS and d not in SKIP_DIRS]
+        dns[:] = [d for d in dns if os.path.join(rel, d).lstrip("./") not in SKIP_DIRS and d not in SKIP_DIRS
+                  and not (rel == "." and len(d) == 1)]   # /a ... /z, /0 ... /9 = HeyCatch short links
         for fn in fns:
             if fn.endswith(".html") and fn != "404.html" and not fn.startswith("google"):
                 yield os.path.join(dp, fn)
@@ -146,6 +158,13 @@ def fix_head(path, s):
         add += f'<link rel="canonical" href="{url}">\n'
     if 'http-equiv="Content-Security-Policy"' not in s:
         add += f'<meta http-equiv="Content-Security-Policy" content="{CSP}">\n'
+    else:   # keep every page on the current policy
+        s = re.sub(r'<meta http-equiv="Content-Security-Policy" content="[^"]*">',
+                   f'<meta http-equiv="Content-Security-Policy" content="{CSP}">', s, count=1)
+    if "@heycatch/sdk" in s:   # keep the pinned version current
+        s = re.sub(r"https://esm\.sh/@heycatch/sdk@[0-9][^'\"]*", f"https://esm.sh/@heycatch/sdk@{HEYCATCH_VERSION}", s)
+    else:
+        add += HEYCATCH
     if 'name="referrer"' not in s:
         add += '<meta name="referrer" content="strict-origin-when-cross-origin">\n'
     if 'property="og:title"' not in s:
