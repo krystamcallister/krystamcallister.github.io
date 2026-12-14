@@ -37,8 +37,8 @@ a{color:var(--red);font-weight:800}
 .btn.alt{background:#fff;color:var(--red)}
 .btn:hover{transform:translateY(-1px)}
 
-h2{font-family:Rye,serif;font-weight:400;color:var(--red);font-size:1.6rem;margin:40px 0 12px;letter-spacing:.03em}
-h2::before{content:"\2726  ";color:var(--mustard);font-size:.8em}
+h2,h1.pagehead{font-family:Rye,serif;font-weight:400;color:var(--red);font-size:1.6rem;margin:40px 0 12px;letter-spacing:.03em}
+h2::before,h1.pagehead::before{content:"\2726  ";color:var(--mustard);font-size:.8em}
 .text{padding:22px 26px}
 .text ul{padding-left:22px;margin:.6em 0 0}
 .text li{margin:.35em 0}
@@ -111,3 +111,13 @@ footer .home{display:inline-block;text-decoration:none;font-weight:900;color:var
 .toc{margin:18px 0 24px;padding:14px 20px;background:var(--paper);border:3px dashed var(--ink);border-radius:18px}
 .toc ol{margin:6px 0 0;padding-left:22px}
 .back{text-align:center;margin:22px 0 0}
+
+/* breadcrumbs + keep reading */
+.crumbs{max-width:920px;margin:12px auto 0;padding:0 18px;font-weight:800;font-size:.92rem;color:#5a4a44}
+.crumbs a{color:var(--ink)}
+.related{margin:34px 0 10px;padding:18px 22px}
+.related h2{margin:0 0 10px;font-size:1.25rem}
+.related ul{margin:0;padding-left:20px}
+.related li{margin:.45em 0}
+.related li a{font-weight:900;color:var(--ink)}
+.related li span{color:#5a4a44}

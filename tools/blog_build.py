@@ -282,7 +282,7 @@ def index_page(arts, empty_reason=""):
     else:
         listing = '  <div class="card text"><p>No posts yet. New stories from the studio are on the way, so check back soon!</p></div>\n'
     body = f"""<main class="wrap list blog">
-  <h2>From the studio</h2>
+  <h1 class="pagehead">From the studio</h1>
   <p>Notes about cozy games, how I make them, and what's coming next.</p>
 {listing}</main>"""
     return shell("Blog: notes from Krysta McAllister Games",
