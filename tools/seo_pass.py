@@ -22,6 +22,9 @@ ORG = {
     "email": "monkey.stapled.to.the.parrot@gmail.com",
     "sameAs": [
         "https://www.youtube.com/@KrystaMcAllisterGames",
+        "https://www.instagram.com/krystamcallistergames/",
+        "https://www.tiktok.com/@krysta.mcallister",
+        "https://www.pinterest.com/krystamcallister/",
         "https://play.google.com/store/apps/developer?id=Krysta+McAllister+Games",
         "https://github.com/krystamcallister",
     ],
