@@ -41,7 +41,7 @@ def pages():
         rel = os.path.relpath(dp, ROOT)
         dns[:] = [d for d in dns if os.path.join(rel, d).lstrip("./") not in SKIP_DIRS and d not in SKIP_DIRS]
         for fn in fns:
-            if fn.endswith(".html") and fn != "404.html":
+            if fn.endswith(".html") and fn != "404.html" and not fn.startswith("google"):
                 yield os.path.join(dp, fn)
 
 
