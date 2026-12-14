@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found - Krysta McAllister Games</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Rye&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+<div class="brandbar"><a href="/" aria-label="Krysta McAllister Games home"><span class="name">Krysta McAllister</span><span class="ribbon">GAMES</span></a>
+  <div class="stars">&#10022; &#9829; &#10022;</div></div>
+<nav class="topnav" aria-label="Main"><a href="/#games">Games</a><a href="/about/">About</a><a href="/blog/" data-blog-link hidden>Blog</a><a href="/faq/">FAQ</a><a href="/press/">Press</a></nav>
+<main class="wrap" id="main">
+  <div class="card press" id="notfound">
+    <div class="kicker">OOPS</div>
+    <h1>We couldn't find that page</h1>
+    <p>It may have moved, or the link has a typo. Here are some good places to go instead:</p>
+    <p class="btns"><a class="btn play" href="/#games">See the games</a><a class="btn alt" href="/faq/">FAQ</a></p>
+  </div>
+</main>
+<footer><a class="home" href="/">&#9829; See all my games</a></footer>
+<script>
+// A post published in the last few minutes may not have its own page yet (the blog rebuilds
+// every few minutes). For /blog/<slug>/ only, try it live from HeyCatch; otherwise stay a 404.
+(function () {
+  var m = location.pathname.match(/^\/blog\/([^\/]+)\/?$/);
+  if (!m) return;
+  var slug = decodeURIComponent(m[1]);
+  var key = "hck_lv_e182d1babd014345c5db91f6"; // publishable, read-only
+  var url = "https://api.heycatch.ai/v1/articles/" + encodeURIComponent(slug) + "?key=" + key;
+  fetch(url).then(function (r) { return r.ok ? r.json() : null; }).then(function (a) {
+    if (!a) return;
+    a = a.article || a;
+    if (!a.content_html || !a.title) return;
+    var s = document.createElement("script");
+    s.src = "https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.1.6/purify.min.js";
+    s.onload = function () { show(a); };
+    document.head.appendChild(s);
+  }).catch(function () {});
+
+  function show(a) {
+    var clean = DOMPurify.sanitize(a.content_html, {
+      FORBID_TAGS: ["img", "video", "audio", "iframe", "picture", "source", "form", "input", "button", "style", "svg"],
+      ALLOWED_ATTR: ["href", "title", "id", "colspan", "rowspan", "scope", "datetime", "start", "open"]
+    });
+    document.title = a.title + " - Krysta McAllister Games";
+    var meta = document.createElement("meta"); meta.name = "description"; meta.content = a.meta_description || "";
+    document.head.appendChild(meta);
+    var art = document.createElement("article"); art.className = "card press blogpost";
+    var lang = (a.language || "en").split("-")[0].toLowerCase();
+    if (lang !== "en") art.lang = a.language;
+    if (["ar","he","fa","ur","yi","ps","sd","ug","dv"].indexOf(lang) >= 0) art.dir = "rtl";
+    var h1 = document.createElement("h1"); h1.textContent = a.title; art.appendChild(h1);
+    var p = document.createElement("p"); p.className = "dateline";
+    var d = a.published_at ? new Date(a.published_at) : null;
+    var bits = [];
+    if (d && !isNaN(d)) bits.push(d.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }));
+    if (a.read_time) bits.push(/[a-z]/i.test(String(a.read_time)) ? a.read_time : a.read_time + " min read");
+    p.textContent = bits.join(" · "); art.appendChild(p);
+    var body = document.createElement("div"); body.className = "post-body"; body.innerHTML = clean;
+    addToc(body); art.appendChild(body);
+    var main = document.getElementById("main"); main.innerHTML = ""; main.appendChild(art);
+    var back = document.createElement("p"); back.className = "back"; back.innerHTML = '<a href="/blog/">&larr; All posts</a>';
+    main.appendChild(back);
+  }
+
+  function addToc(body) {
+    var hs = [].filter.call(body.querySelectorAll("h2[id]"), function (h) {
+      return !/\b(faq|frequently asked|questions)\b/i.test(h.textContent) && !/key takeaways?/i.test(h.textContent);
+    });
+    if (hs.length < 2) return;
+    var nav = document.createElement("nav"); nav.className = "toc"; nav.setAttribute("aria-label", "In this article");
+    var t = document.createElement("strong"); t.textContent = "In this article"; nav.appendChild(t);
+    var ol = document.createElement("ol");
+    hs.forEach(function (h) { var li = document.createElement("li"), a = document.createElement("a");
+      a.href = "#" + h.id; a.textContent = h.textContent; li.appendChild(a); ol.appendChild(li); });
+    nav.appendChild(ol);
+    var kt = [].find.call(body.querySelectorAll("h2,h3,h4"), function (h) { return /key takeaways?/i.test(h.textContent); });
+    var list = kt ? kt.nextElementSibling : null;
+    while (list && !/^(UL|OL)$/.test(list.tagName)) list = list.nextElementSibling;
+    if (list) list.after(nav); else { var f = body.querySelector("h2"); body.insertBefore(nav, f || body.firstChild); }
+  }
+})();
+</script>
+</body>
+</html>
