@@ -26,6 +26,7 @@ ORG = {
         "https://www.tiktok.com/@krysta.mcallister",
         "https://www.pinterest.com/krystamcallister/",
         "https://x.com/krystamgames",
+        "https://www.reddit.com/user/KrystaMGames/",
         "https://play.google.com/store/apps/developer?id=Krysta+McAllister+Games",
         "https://github.com/krystamcallister",
     ],
