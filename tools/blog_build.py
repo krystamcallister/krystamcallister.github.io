@@ -284,8 +284,8 @@ def index_page(arts, empty_reason=""):
   <h2>From the studio</h2>
   <p>Notes about cozy games, how I make them, and what's coming next.</p>
 {listing}</main>"""
-    return shell("Blog - Krysta McAllister Games",
-                 "Notes from Krysta McAllister Games about cozy puzzle games, how they're made, and what's coming next.",
+    return shell("Blog: notes from Krysta McAllister Games",
+                 "Notes from Krysta McAllister Games about cozy puzzle games, how each one gets made, and what new games and holiday events are coming next.",
                  f"{SITE}/blog/", body, blog_on=bool(arts))
 
 
@@ -313,7 +313,9 @@ def post_page(a):
   </article>
   <p class="back"><a href="/blog/">&larr; All posts</a></p>
 </main>"""
-    return shell(f'{a.get("title") or slug} - Krysta McAllister Games', a.get("meta_description") or "",
+    t0 = a.get("title") or slug
+    full = f"{t0} - Krysta McAllister Games" if len(t0) + 26 <= 60 else t0
+    return shell(full, a.get("meta_description") or "",
                  canonical, body, head_extra=head, og_type="article")
 
 

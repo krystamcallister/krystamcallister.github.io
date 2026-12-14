@@ -1,0 +1,40 @@
+name: Site upkeep (SEO)
+
+# After every change to the site: refresh SEO tags/WebP pictures, set honest sitemap dates
+# (each page's last change in git), then tell search engines via IndexNow.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: site-upkeep
+  cancel-in-progress: false
+
+jobs:
+  upkeep:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: pip install --quiet pillow
+      - name: SEO pass + sitemap dates
+        run: |
+          python3 tools/seo_pass.py pages
+          python3 tools/seo_pass.py sitemap
+      - name: Commit if anything changed
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -A
+            git commit -m "Site upkeep: SEO tags and sitemap dates"
+            git push
+            sleep 60
+          fi
+      - name: Ping IndexNow
+        run: python3 tools/indexnow.py

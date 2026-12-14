@@ -19,12 +19,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - run: pip install --quiet pillow
       - name: Build blog pages
         env:
           # Publishable, read-only key (HeyCatch: safe in page source). Rotate it in HeyCatch if ever needed.
           HEYCATCH_API_KEY: hck_lv_e182d1babd014345c5db91f6
           HEYCATCH_API_BASE: https://api.heycatch.ai/v1
-        run: python3 tools/blog_build.py
+        run: |
+          python3 tools/blog_build.py
+          python3 tools/seo_pass.py pages
       - name: Commit if anything changed
         run: |
           if [ -n "$(git status --porcelain)" ]; then
@@ -33,6 +38,8 @@ jobs:
             git add -A
             git commit -m "Blog: update from HeyCatch"
             git push
+            sleep 60
+            python3 tools/indexnow.py $(git diff --name-only HEAD~1 HEAD -- blog | sed -n 's#^blog/\(.*\)index.html$#https://krystamcallister.github.io/blog/\1#p') https://krystamcallister.github.io/blog/ https://krystamcallister.github.io/sitemap.xml
           else
             echo "No blog changes."
           fi
