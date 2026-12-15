@@ -19,7 +19,7 @@ ORG = {
     "url": SITE + "/",
     "logo": SITE + "/img/logo-square.jpg",
     "founder": {"@type": "Person", "name": "Krysta McAllister", "url": SITE + "/about/"},
-    "email": "monkey.stapled.to.the.parrot@gmail.com",
+    "email": "krystamgames@gmail.com",
     "sameAs": [
         "https://www.youtube.com/@KrystaMcAllisterGames",
         "https://www.instagram.com/krystamcallistergames/",
