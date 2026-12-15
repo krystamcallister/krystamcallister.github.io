@@ -290,6 +290,21 @@ def index_page(arts, empty_reason=""):
                  f"{SITE}/blog/", body, blog_on=bool(arts))
 
 
+FIXES_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "blog_fixes.json")
+
+
+def apply_fixes(slug, text):
+    """Krysta's corrections to a HeyCatch article (tools/blog_fixes.json: slug -> [[old, new], ...]).
+    Applied to the page text on every rebuild so they survive. A fix whose old text is gone is skipped."""
+    try:
+        pairs = json.load(open(FIXES_FILE, encoding="utf-8")).get(slug, [])
+    except (OSError, ValueError):
+        return text
+    for old, new in pairs:
+        text = text.replace(old, new)
+    return text
+
+
 def post_page(a):
     slug = a["slug"]
     canonical = f"{SITE}/blog/{urllib.parse.quote(slug)}/"
@@ -316,8 +331,8 @@ def post_page(a):
 </main>"""
     t0 = a.get("title") or slug
     full = f"{t0} - Krysta McAllister Games" if len(t0) + 26 <= 60 else t0
-    return shell(full, a.get("meta_description") or "",
-                 canonical, body, head_extra=head, og_type="article")
+    return apply_fixes(slug, shell(full, a.get("meta_description") or "",
+                 canonical, body, head_extra=head, og_type="article"))
 
 
 def write(path, text):
