@@ -297,7 +297,8 @@ def apply_fixes(slug, text):
     """Krysta's corrections to a HeyCatch article (tools/blog_fixes.json: slug -> [[old, new], ...]).
     Applied to the page text on every rebuild so they survive. A fix whose old text is gone is skipped."""
     try:
-        pairs = json.load(open(FIXES_FILE, encoding="utf-8")).get(slug, [])
+        allfix = json.load(open(FIXES_FILE, encoding="utf-8"))
+        pairs = allfix.get(slug, []) + allfix.get("*", [])   # "*" = corrections for every post
     except (OSError, ValueError):
         return text
     for old, new in pairs:
@@ -326,6 +327,10 @@ def post_page(a):
     <div class="post-body">
 {content}
     </div>
+    <aside class="card honest-note">
+      <h2>About our games, honestly</h2>
+      <p>Krysta McAllister's games are free to play and are paid for by ads and optional in-app purchases. Most ads are short videos you choose to watch for a reward, with an occasional ad between levels. Every game offers a one-time Remove Ads purchase that turns off the ads between levels for good. You never have to pay to keep playing.</p>
+    </aside>
   </article>
   <p class="back"><a href="/blog/">&larr; All posts</a></p>
 </main>"""
