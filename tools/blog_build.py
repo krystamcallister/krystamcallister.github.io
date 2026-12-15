@@ -265,7 +265,7 @@ def index_page(arts, empty_reason=""):
     if arts:
         rows = "\n".join(
             f'  <article class="card item post" data-n="{n}"><div><h2 class="post-title"><a href="/blog/{urllib.parse.quote(a["slug"])}/">'
-            f'{html.escape(a.get("title") or a["slug"])}</a></h2><p class="dateline">{meta_line(a)}</p></div></article>'
+            f'{apply_fixes(a["slug"], html.escape(a.get("title") or a["slug"]))}</a></h2><p class="dateline">{meta_line(a)}</p></div></article>'
             for n, a in enumerate(arts))
         pages = (len(arts) + PER_PAGE - 1) // PER_PAGE
         pager = ""
