@@ -193,6 +193,14 @@
     [
       "let you retry immediately with nothing running out, so a lost level costs you seconds rather than a timer.",
       "let you retry right away; where a game has lives, they refill on their own, and you never have to pay to keep playing."
+    ],
+    [
+      "playable offline with gentle pacing and a one-time Remove Ads purchase, as covered in our",
+      "playable offline. It does have ads: most are videos you choose to watch for a reward, with an occasional short one between levels, and a one-time Remove Ads purchase turns those off. Read more in our"
+    ],
+    [
+      "Calm games with gentle pacing and a one-time Remove Ads purchase for Android, Steam and console.",
+      "Calm, low-pressure games for Android, Steam and console."
     ]
   ],
   "best-android-casual-games": [
@@ -215,6 +223,40 @@
     [
       "and never make you wait or pay to keep going.",
       "and never make you pay to keep going."
+    ]
+  ],
+  "calm-games-guide": [
+    [
+      "fall into two groups: free with ads, or free and playable offline with no interruptions. Knowing which group a game belongs to saves you",
+      "are free and paid for by ads, ours included. What differs is how pushy those ads are and whether you can play offline. Checking first saves you"
+    ],
+    [
+      "because nothing sits between you and the puzzle. Hometown Makeover is a gentle tile-matching puzzle game",
+      "because you can play them anywhere. Hometown Makeover is a gentle match-3 puzzle game"
+    ],
+    [
+      "<td>Hometown Makeover</td><td>Yes</td><td>Yes</td><td>None</td>",
+      "<td>Hometown Makeover</td><td>Yes</td><td>Yes</td><td>Occasional ads between levels (one-time Remove Ads), lives that refill on their own</td>"
+    ],
+    [
+      "For pure calm with nothing to wear you down, the offline column is where to look.",
+      "For a calmer session, the offline column is a good place to start."
+    ],
+    [
+      "For a truly pressure-free session, our own Hometown Makeover stays on Android and iOS, and you can try a free web version in your browser with <a",
+      "For a gentle session away from the TV, our own Hometown Makeover is on Android and iOS, and so is our cozy space game <a"
+    ],
+    [
+      "in short, self-contained sessions with no timers pushing you along",
+      "in short, self-contained sessions with no countdown clock pushing you along"
+    ],
+    [
+      "the way solitaire or a tile-matching puzzle settles",
+      "the way solitaire or a match-3 puzzle settles"
+    ],
+    [
+      "Look for games that drop the four pressures: timers, lives, forced ads and difficulty spikes",
+      "Look for games that keep the four pressures low: rushing timers, punishing lives, pushy ads and difficulty spikes"
     ]
   ]
 }
