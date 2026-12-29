@@ -1,0 +1,57 @@
+{
+	"ghost": {
+		"parts": [
+			{
+				"file": "ghost-a87d6a670a1f43f7.pck",
+				"sha256": "a87d6a670a1f43f7c0b0c2902a73a948cb135af881ef696fc1ff322b293b4a59",
+				"size": 42225868
+			}
+		],
+		"size": 42225868
+	},
+	"merry": {
+		"parts": [
+			{
+				"file": "merry-b4c55b8a8998d9c0.pck",
+				"sha256": "b4c55b8a8998d9c0cb0a2a7e9d696719281eb4b7b7db7dc5f70b6172ec11a1bd",
+				"size": 45104612
+			},
+			{
+				"file": "merry-3eafab5dd39d5666.pck",
+				"sha256": "3eafab5dd39d56669cff8ee8698cc885f63a289d9bc4229e6f7c9cd3d21cb245",
+				"size": 19407604
+			}
+		],
+		"size": 64512216
+	},
+	"sweet": {
+		"parts": [
+			{
+				"file": "sweet-ff84d93bbc4d8e50.pck",
+				"sha256": "ff84d93bbc4d8e50ce06a8ec781bb4cedd052e9ed399e33f649fb4a23973edec",
+				"size": 45055788
+			},
+			{
+				"file": "sweet-fdb2e56eec1f6267.pck",
+				"sha256": "fdb2e56eec1f626736840a13a06e685e8d23c729760a0532d83688d4e04665c3",
+				"size": 13775436
+			}
+		],
+		"size": 58831224
+	},
+	"zombie": {
+		"parts": [
+			{
+				"file": "zombie-01ab023cf92140cd.pck",
+				"sha256": "01ab023cf92140cdb6534bf51f45d66ccc1af347f64ee5377e8257042339e7ab",
+				"size": 45138572
+			},
+			{
+				"file": "zombie-8756edc470e1ccab.pck",
+				"sha256": "8756edc470e1ccab7208eefb6ae8baf77c649fb50900fbdfc2ab481fa3fe7eea",
+				"size": 24870384
+			}
+		],
+		"size": 70008956
+	}
+}
